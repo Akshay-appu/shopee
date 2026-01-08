@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopee</title>
+    <style>
+        body { font-family: Arial; }
+        .product { border: 1px solid #ccc; padding: 10px; margin: 10px; }
+        img { max-width: 200px; display: block; }
+    </style>
+</head>
+<body>
+<h1>Welcome to Shopee</h1>
+{% for product in products %}
+<div class="product">
+    <h3>{{ product.name }}</h3>
+    {% if product.images.first %}
+        <img src="{{ product.images.first.image.url }}">
+    {% endif %}
+    <p>{{ product.description }}</p>
+    <strong>₹ {{ product.price }}</strong>
+</div>
+{% endfor %}
+</body>
+</html>
